@@ -352,6 +352,14 @@
         .modal-table td { padding: 9px 10px; border-top: 1px solid #e9edf2; color: #334155; vertical-align: top; }
         .modal-table td.valor-monetario { font-weight: 700; color: var(--primary-dark); white-space: nowrap; }
         .modal-table tbody tr:hover td { background: #f8fafd; }
+        .tabela-empenhos thead th { text-align: center; vertical-align: middle; }
+        .tabela-empenhos th.grupo-ano { background: #e3ecf5; }
+        .tabela-empenhos th.grupo-rp { background: #fbeaea; color: #7a2a2e; }
+        .tabela-empenhos .col-rp { border-left: 2px solid #e2c3c5; }
+        .tabela-empenhos .col-total { border-left: 2px solid #c9d6e3; background: #f3f7fb; }
+        .tabela-empenhos th.col-total { background: #dbe6f1; }
+        .legenda-rp { margin-top: 10px; font-size: 11.5px; color: #495057; line-height: 1.55; display: grid; gap: 3px; }
+        .legenda-rp strong { color: var(--primary-dark); }
 
         .pagination-container {
             display: flex;
@@ -900,14 +908,18 @@
                                 <tr><td>Indicações</td><td>numero_siafi</td><td>Código SIAFI do instrumento — chave de cruzamento com os arquivos de execução financeira (execucaoAAAA.csv).</td></tr>
                                 <tr><td>Indicações</td><td>data_publicacao / data_validade</td><td>Datas de início e fim de vigência (exibidas como "Data Início"/"Data Fim").</td></tr>
                                 <tr><td>Indicações</td><td>numero_convenio</td><td>Número do convênio, usado para montar os links de PDF do Plano de Trabalho e do Termo ("Inteiro Teor" no modal).</td></tr>
-                                <tr class="dicionario-secao"><td colspan="3">FONTE: execucaoAAAA.csv — 2022, 2023, 2024, 2025 e 2026 (execução financeira / empenhos — usada na seção "Execução Financeira — Empenhos" do modal, na coluna Nº/Data do Empenho e na regra de Empenho Anulado da Consulta por Emendas)</td></tr>
+                                <tr class="dicionario-secao"><td colspan="3">FONTE: execucaoAAAA.csv — 2021, 2022, 2023, 2024, 2025 e 2026 (execução financeira / empenhos — usada na seção "Execução Financeira — Empenhos" do modal, na coluna Nº/Data do Empenho e na regra de Empenho Anulado da Consulta por Emendas)</td></tr>
                                 <tr><td>Execução Financeira</td><td>numero_siafi</td><td>Código SIAFI do empenho — chave de cruzamento com o campo numero_siafi da base de indicações, restrito a empenhos com ano ≥ ano de exercício da indicação.</td></tr>
                                 <tr><td>Execução Financeira</td><td>numero_empenho</td><td>Número do empenho orçamentário (exibido como "Nº do Empenho").</td></tr>
                                 <tr><td>Execução Financeira</td><td>data_registro_doc_empenho</td><td>Data de registro do documento de empenho (exibida como "Data do Empenho"; também usada para determinar o "Ano do Empenho").</td></tr>
                                 <tr><td>Execução Financeira</td><td>valor_despesa_empenhada</td><td>Valor empenhado (exibido no modal como "Vl. Empenhado"). Define duas regras da Consulta por Emendas: (1) se NÃO houver nenhum empenho encontrado para o Código SIAFI da emenda, Valor Empenhado/Liquidado/Pago exibem <strong>0,00</strong> e a Situação fica <strong>"A EMPENHAR"</strong>, mesmo que o arquivo de indicações já traga valores preenchidos; (2) se houver empenho(s) mas a soma do valor empenhado deles for zero, o(s) empenho(s) foi(ram) anulado(s) — as três colunas exibem <strong>0,00</strong> e a Situação fica <strong>"EMPENHO ANULADO"</strong>.</td></tr>
-                                <tr><td>Execução Financeira</td><td>valor_despesa_liquidada</td><td>Valor liquidado (exibido no modal como "Vl. Liquidado").</td></tr>
-                                <tr><td>Execução Financeira</td><td>valor_pago_financeiro / valor_pago_em_rp</td><td>Valor pago e valor pago em restos a pagar (exibidos no modal como "Vl. Pago" e "Vl. Pago RP").</td></tr>
-                                <tr><td>Execução Financeira</td><td>valor_liquidado_em_rp</td><td>Valor liquidado em restos a pagar (exibido no modal como "Vl. Liquidado RP").</td></tr>
+                                <tr><td>Execução Financeira</td><td>valor_despesa_liquidada</td><td>Valor liquidado no próprio ano do empenho (exibido no modal como "Liquidado", no grupo "No ano do empenho").</td></tr>
+                                <tr><td>Execução Financeira</td><td>valor_pago_financeiro</td><td>Valor pago no próprio ano do empenho (exibido no modal como "Pago", no grupo "No ano do empenho").</td></tr>
+                                <tr><td>Execução Financeira</td><td>valor_liquidado_em_rp</td><td>Valor liquidado em anos seguintes ao do empenho, como restos a pagar (exibido no modal como "Liquidado em RP").</td></tr>
+                                <tr><td>Execução Financeira</td><td>valor_pago_rpnp</td><td>Valor pago em Restos a Pagar Não Processados: despesa empenhada mas não liquidada no ano do empenho, paga depois da entrega e da liquidação em ano seguinte (exibido no modal como "Pago RPNP").</td></tr>
+                                <tr><td>Execução Financeira</td><td>valor_pago_rpp</td><td>Valor pago em Restos a Pagar Processados: despesa já liquidada no ano do empenho (bem entregue / serviço prestado), cujo pagamento ficou para ano seguinte (exibido no modal como "Pago RPP").</td></tr>
+                                <tr><td>Execução Financeira</td><td>Total pago (campo calculado)</td><td>Pago no ano do empenho + Pago RPNP + Pago RPP — tudo o que já saiu para o credor, em qualquer exercício.</td></tr>
+                                <tr><td>Execução Financeira</td><td>Exercício (ano do arquivo)</td><td>Ano do arquivo execucaoAAAA.csv de onde veio o registro. Um mesmo empenho pode aparecer em mais de um exercício: no ano em que foi feito e, depois, nos anos em que foi liquidado/pago como restos a pagar.</td></tr>
                                 <tr><td>Execução Financeira</td><td>razao_social_credor / cnpj_cpf_credor_formatado</td><td>Credor e CNPJ/CPF do empenho (carregados, mas não exibidos na tabela do modal).</td></tr>
                             </tbody>
                         </table>
@@ -1017,7 +1029,7 @@ const FALLBACK_URL_INDICACOES = `https://raw.githubusercontent.com/${GH_OWNER}/$
 
 // Anos disponíveis do arquivo de execução financeira (execucaoAAAA.csv). Adicione um ano aqui
 // assim que o arquivo correspondente for publicado no repositório.
-const ANOS_EXECUCAO_FINANCEIRA = [2022, 2023, 2024, 2025, 2026];
+const ANOS_EXECUCAO_FINANCEIRA = [2021, 2022, 2023, 2024, 2025, 2026];
 function urlExecucaoFinanceira(ano) {
     return `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_PATH}/execucao${ano}.csv`;
 }
@@ -1326,8 +1338,16 @@ function limparNumTexto(v) {
 function resumoEmpenhos(numeroSiafi, anoExercicio) {
     const lista = empenhosDaEmenda(numeroSiafi, anoExercicio);
     if (!lista.length) return { numero: '-', data: '-' };
-    const numero = lista.map(e => e.numero_empenho).filter(Boolean).join(', ') || '-';
-    const data = lista.map(e => fmtData(e.data_empenho)).filter(Boolean).join(', ') || '-';
+    // Um mesmo empenho pode vir em mais de um arquivo (ano do empenho + anos de restos a pagar):
+    // lista cada empenho uma vez só.
+    const unicos = [];
+    const vistos = new Set();
+    lista.forEach(e => {
+        const chave = `${e.numero_empenho}|${e.data_empenho}`;
+        if (!vistos.has(chave)) { vistos.add(chave); unicos.push(e); }
+    });
+    const numero = unicos.map(e => e.numero_empenho).filter(Boolean).join(', ') || '-';
+    const data = unicos.map(e => fmtData(e.data_empenho)).filter(Boolean).join(', ') || '-';
     return { numero, data };
 }
 
@@ -1420,7 +1440,13 @@ function mapIndicacao(row) {
     const empListaFiltrada = empenhosDaEmenda(numeroSiafi, anoExercicio);
     const semEmpenho = empListaFiltrada.length === 0;
     const somaEmpenhadoExecucao = empListaFiltrada.reduce((s, e) => s + (Number(e.valor_empenhado) || 0), 0);
-    const empenhoAnulado = !semEmpenho && somaEmpenhadoExecucao === 0;
+    // Movimentação em qualquer exercício (no ano do empenho ou em restos a pagar). Se houve
+    // liquidação ou pagamento, o empenho não foi anulado, mesmo que a soma empenhada dê zero
+    // (ex.: só as linhas de restos a pagar de um empenho antigo estão nos arquivos carregados).
+    const houveMovimentacao = empListaFiltrada.some(e =>
+        (e.valor_liquidado || 0) > 0 || (e.valor_pago || 0) > 0 || (e.valor_liquidado_rp || 0) > 0
+        || (e.valor_pago_rpnp || 0) > 0 || (e.valor_pago_rpp || 0) > 0);
+    const empenhoAnulado = !semEmpenho && somaEmpenhadoExecucao === 0 && !houveMovimentacao;
 
     // Valores empenhado/liquidado/pago "atualizados": cruzamento entre o valor bruto da base de
     // indicações (valor_empenhado/valor_liquidado/valor_pago) e o valor de controle vindo do
@@ -1498,7 +1524,10 @@ function mapIndicacao(row) {
 // unidade_orcamentaria_codigo;unidade_orcamentaria_sigla;unidade_orcamentaria_nome;razao_social_credor;
 // cnpj_cpf_credor_formatado;elemento_despesa_codigo;elemento_despesa_descricao;item_despesa_codigo;
 // item_despesa_descricao;fonte_recurso_codigo;fonte_recurso_descricao;valor_despesa_empenhada;
-// valor_despesa_liquidada;valor_despesa_liquidada_1;valor_pago_financeiro;valor_liquidado_em_rp;valor_pago_em_rp
+// valor_despesa_liquidada;valor_liquidado_em_rp;valor_pago_financeiro;valor_pago_rpnp;valor_pago_rpp
+//   - valor_despesa_empenhada / valor_despesa_liquidada / valor_pago_financeiro: ocorridos no ANO DO EMPENHO;
+//   - valor_liquidado_em_rp / valor_pago_rpnp / valor_pago_rpp: ocorridos em ANOS SEGUINTES, como restos a pagar
+//     (RPNP = não processados, empenhado e ainda não liquidado; RPP = processados, já liquidado e não pago).
 function mapEmpenho(row, anoArquivo) {
     const dataEmpenho = (row.data_registro_doc_empenho || '').toString().trim();
     const anoMatch = dataEmpenho.match(/^(\d{4})-/);
@@ -1522,7 +1551,10 @@ function mapEmpenho(row, anoArquivo) {
         valor_liquidado: parseValor(row.valor_despesa_liquidada),
         valor_pago: parseValor(row.valor_pago_financeiro),
         valor_liquidado_rp: parseValor(row.valor_liquidado_em_rp),
-        valor_pago_rp: parseValor(row.valor_pago_em_rp),
+        valor_pago_rpnp: parseValor(row.valor_pago_rpnp),
+        valor_pago_rpp: parseValor(row.valor_pago_rpp),
+        // Ano do arquivo execucaoAAAA.csv de onde veio o registro (exercício em que os valores ocorreram)
+        exercicio: anoArquivo,
         _raw: row
     };
 }
@@ -1546,6 +1578,7 @@ async function carregarExecucaoFinanceira() {
     // Ordena os empenhos de cada emenda por ano/data (mais antigo primeiro)
     Object.values(mapa).forEach(lista => lista.sort((a, b) =>
         (a.ano_empenho - b.ano_empenho) || (a.data_empenho || '').localeCompare(b.data_empenho || '')
+        || (a.numero_empenho || '').localeCompare(b.numero_empenho || '') || (a.exercicio - b.exercicio)
     ));
     empenhosPorSiafi = mapa;
 }
@@ -2103,41 +2136,62 @@ window.mostrarDetalhesUnificado = function(numeroIndicacao, ano) {
 
     // ---------- D) EXECUÇÃO FINANCEIRA — EMPENHOS (fonte: execucaoAAAA.csv, cruzado por Código SIAFI) ----------
     {
+        const totalPagoLinha = ex => (ex.valor_pago || 0) + (ex.valor_pago_rpnp || 0) + (ex.valor_pago_rpp || 0);
         const linhasEmpenho = empItems.map(ex => `
             <tr>
-                <td>${ex.ano_empenho || '-'}</td>
+                <td>${ex.exercicio || '-'}</td>
                 <td>${ex.numero_empenho || '-'}</td>
                 <td>${fmtData(ex.data_empenho)}</td>
                 <td class="valor-monetario">${fmt(ex.valor_empenhado)}</td>
                 <td class="valor-monetario">${fmt(ex.valor_liquidado)}</td>
                 <td class="valor-monetario">${fmt(ex.valor_pago)}</td>
-                <td class="valor-monetario">${fmt(ex.valor_liquidado_rp)}</td>
-                <td class="valor-monetario">${fmt(ex.valor_pago_rp)}</td>
+                <td class="valor-monetario col-rp">${fmt(ex.valor_liquidado_rp)}</td>
+                <td class="valor-monetario">${fmt(ex.valor_pago_rpnp)}</td>
+                <td class="valor-monetario">${fmt(ex.valor_pago_rpp)}</td>
+                <td class="valor-monetario col-total">${fmt(totalPagoLinha(ex))}</td>
             </tr>`).join('');
         const totais = empItems.reduce((t, ex) => {
             t.emp += ex.valor_empenhado; t.liq += ex.valor_liquidado; t.pago += ex.valor_pago;
-            t.liqRp += ex.valor_liquidado_rp; t.pagoRp += ex.valor_pago_rp;
+            t.liqRp += ex.valor_liquidado_rp; t.rpnp += ex.valor_pago_rpnp; t.rpp += ex.valor_pago_rpp;
+            t.total += totalPagoLinha(ex);
             return t;
-        }, { emp:0, liq:0, pago:0, liqRp:0, pagoRp:0 });
+        }, { emp:0, liq:0, pago:0, liqRp:0, rpnp:0, rpp:0, total:0 });
         const linhaTotal = empItems.length > 1 ? `
             <tr style="font-weight:700;background:#f0f4f8;">
                 <td colspan="3">TOTAL</td>
                 <td class="valor-monetario">${fmt(totais.emp)}</td>
                 <td class="valor-monetario">${fmt(totais.liq)}</td>
                 <td class="valor-monetario">${fmt(totais.pago)}</td>
-                <td class="valor-monetario">${fmt(totais.liqRp)}</td>
-                <td class="valor-monetario">${fmt(totais.pagoRp)}</td>
+                <td class="valor-monetario col-rp">${fmt(totais.liqRp)}</td>
+                <td class="valor-monetario">${fmt(totais.rpnp)}</td>
+                <td class="valor-monetario">${fmt(totais.rpp)}</td>
+                <td class="valor-monetario col-total">${fmt(totais.total)}</td>
             </tr>` : '';
         conteudo += `
         <div class="modal-section section-exec">
             <div class="modal-section-title"><i class="material-icons">attach_money</i>EXECUÇÃO FINANCEIRA — EMPENHOS</div>
             ${empItems.length ? `<div class="modal-table-wrap">
-                <table class="modal-table">
-                    <thead><tr>
-                        <th>Ano do Empenho</th><th>Nº do Empenho</th><th>Data do Empenho</th><th>Vl. Empenhado</th><th>Vl. Liquidado</th><th>Vl. Pago</th><th>Vl. Liquidado RP</th><th>Vl. Pago RP</th>
-                    </tr></thead>
+                <table class="modal-table tabela-empenhos">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Exercício</th><th rowspan="2">Nº do Empenho</th><th rowspan="2">Data do Empenho</th>
+                            <th colspan="3" class="grupo-ano">No ano do empenho</th>
+                            <th colspan="3" class="grupo-rp col-rp">Restos a pagar (anos seguintes)</th>
+                            <th rowspan="2" class="col-total">Total Pago</th>
+                        </tr>
+                        <tr>
+                            <th class="grupo-ano">Empenhado</th><th class="grupo-ano">Liquidado</th><th class="grupo-ano">Pago</th>
+                            <th class="grupo-rp col-rp">Liquidado em RP</th><th class="grupo-rp" title="Restos a Pagar Não Processados">Pago RPNP</th><th class="grupo-rp" title="Restos a Pagar Processados">Pago RPP</th>
+                        </tr>
+                    </thead>
                     <tbody>${linhasEmpenho}${linhaTotal}</tbody>
                 </table>
+            </div>
+            <div class="legenda-rp">
+                <div><strong>No ano do empenho:</strong> valores empenhados, liquidados e pagos no mesmo exercício em que o empenho foi feito.</div>
+                <div><strong>Pago RPNP — Restos a Pagar Não Processados:</strong> despesa só empenhada no ano (ainda não liquidada); o pagamento depende da entrega e da liquidação em ano seguinte e o empenho ainda pode ser cancelado.</div>
+                <div><strong>Pago RPP — Restos a Pagar Processados:</strong> despesa já liquidada no ano (bem entregue / serviço prestado e atestado); faltava só o pagamento, feito em ano seguinte.</div>
+                <div><strong>Total Pago:</strong> Pago no ano + Pago RPNP + Pago RPP.</div>
             </div>` : `<div class="text-center text-muted" style="padding:14px;font-size:12.5px;">Nenhum empenho registrado ainda para esta emenda.</div>`}
         </div>`;
     }
