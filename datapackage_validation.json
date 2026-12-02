@@ -1,6 +1,6 @@
 {
   "version": "4.16.6",
-  "time": 1.332,
+  "time": 1.954,
   "errors": [],
   "tasks": [
     {
@@ -215,7 +215,7 @@
           "rows": 0
         }
       },
-      "time": 0.087,
+      "time": 0.132,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -67576,7 +67576,7 @@
           "rows": 0
         }
       },
-      "time": 0.095,
+      "time": 0.144,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -164713,7 +164713,7 @@
           "rows": 6561
         }
       },
-      "time": 0.18,
+      "time": 0.235,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -164849,7 +164849,7 @@
           "rows": 6255
         }
       },
-      "time": 0.211,
+      "time": 0.308,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -164985,7 +164985,7 @@
           "rows": 7345
         }
       },
-      "time": 0.245,
+      "time": 0.362,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -165121,7 +165121,7 @@
           "rows": 9418
         }
       },
-      "time": 0.312,
+      "time": 0.459,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -165257,7 +165257,7 @@
           "rows": 0
         }
       },
-      "time": 0.071,
+      "time": 0.118,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -185950,6 +185950,88 @@
           "fieldNumber": 19,
           "fieldPosition": 19,
           "cells": [
+            "751245",
+            "1437",
+            "2026-08-13",
+            "0000000 000000/0000",
+            "1261",
+            "SEE",
+            "SECRETARIA DE ESTADO DE EDUCACAO",
+            "CX. ESC ANA FARIA",
+            "19.429.232/0001-98",
+            "42",
+            "AUXILIOS",
+            "1",
+            "AUXILIOS",
+            "10",
+            "RECURSOS ORDINARIOS - RECURSOS NAO VINCULADOS DE IMPOSTOS",
+            "100000,0",
+            "100000,0",
+            "",
+            "100000,0",
+            "",
+            ""
+          ],
+          "rowNumber": 506,
+          "rowPosition": 507,
+          "code": "type-error",
+          "name": "Type Error",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "type is \"geopoint/default\"",
+          "message": "Type error in the cell \"100000,0\" in row \"507\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
+          "description": "The value does not match the schema type and format for this field."
+        },
+        {
+          "cell": "100000,0",
+          "fieldName": "valor_pago_financeiro",
+          "fieldNumber": 19,
+          "fieldPosition": 19,
+          "cells": [
+            "751246",
+            "1456",
+            "2026-08-13",
+            "0000000 000000/0000",
+            "1261",
+            "SEE",
+            "SECRETARIA DE ESTADO DE EDUCACAO",
+            "CX. ESC CEL ELPIDIO ALVES FERREIRA",
+            "71.267.264/0001-54",
+            "42",
+            "AUXILIOS",
+            "1",
+            "AUXILIOS",
+            "10",
+            "RECURSOS ORDINARIOS - RECURSOS NAO VINCULADOS DE IMPOSTOS",
+            "100000,0",
+            "100000,0",
+            "",
+            "100000,0",
+            "",
+            ""
+          ],
+          "rowNumber": 507,
+          "rowPosition": 508,
+          "code": "type-error",
+          "name": "Type Error",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "type is \"geopoint/default\"",
+          "message": "Type error in the cell \"100000,0\" in row \"508\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
+          "description": "The value does not match the schema type and format for this field."
+        },
+        {
+          "cell": "100000,0",
+          "fieldName": "valor_pago_financeiro",
+          "fieldNumber": 19,
+          "fieldPosition": 19,
+          "cells": [
             "751247",
             "2101",
             "2026-08-13",
@@ -187541,6 +187623,47 @@
           ],
           "note": "type is \"geopoint/default\"",
           "message": "Type error in the cell \"100000,0\" in row \"547\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
+          "description": "The value does not match the schema type and format for this field."
+        },
+        {
+          "cell": "100000,0",
+          "fieldName": "valor_pago_financeiro",
+          "fieldNumber": 19,
+          "fieldPosition": 19,
+          "cells": [
+            "751286",
+            "1545",
+            "2026-08-13",
+            "0000000 000000/0000",
+            "1261",
+            "SEE",
+            "SECRETARIA DE ESTADO DE EDUCACAO",
+            "CX. ESC JORDELINO PEDRO DA SILVA",
+            "00.695.947/0001-64",
+            "42",
+            "AUXILIOS",
+            "1",
+            "AUXILIOS",
+            "10",
+            "RECURSOS ORDINARIOS - RECURSOS NAO VINCULADOS DE IMPOSTOS",
+            "100000,0",
+            "100000,0",
+            "",
+            "100000,0",
+            "",
+            ""
+          ],
+          "rowNumber": 547,
+          "rowPosition": 548,
+          "code": "type-error",
+          "name": "Type Error",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "type is \"geopoint/default\"",
+          "message": "Type error in the cell \"100000,0\" in row \"548\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
           "description": "The value does not match the schema type and format for this field."
         },
         {
@@ -206155,129 +206278,6 @@
           ],
           "note": "type is \"geopoint/default\"",
           "message": "Type error in the cell \"50000,0\" in row \"1002\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
-          "description": "The value does not match the schema type and format for this field."
-        },
-        {
-          "cell": "50000,0",
-          "fieldName": "valor_pago_financeiro",
-          "fieldNumber": 19,
-          "fieldPosition": 19,
-          "cells": [
-            "751741",
-            "2180",
-            "2026-08-13",
-            "0000000 000000/0000",
-            "1261",
-            "SEE",
-            "SECRETARIA DE ESTADO DE EDUCACAO",
-            "CX. ESC VICENTE DE PAULA ROGERIO",
-            "22.353.353/0001-08",
-            "43",
-            "SUBVENCOES SOCIAIS",
-            "1",
-            "SUBVENCOES SOCIAIS",
-            "10",
-            "RECURSOS ORDINARIOS - RECURSOS NAO VINCULADOS DE IMPOSTOS",
-            "50000,0",
-            "50000,0",
-            "",
-            "50000,0",
-            "",
-            ""
-          ],
-          "rowNumber": 1002,
-          "rowPosition": 1003,
-          "code": "type-error",
-          "name": "Type Error",
-          "tags": [
-            "#table",
-            "#row",
-            "#cell"
-          ],
-          "note": "type is \"geopoint/default\"",
-          "message": "Type error in the cell \"50000,0\" in row \"1003\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
-          "description": "The value does not match the schema type and format for this field."
-        },
-        {
-          "cell": "50000,0",
-          "fieldName": "valor_pago_financeiro",
-          "fieldNumber": 19,
-          "fieldPosition": 19,
-          "cells": [
-            "751742",
-            "677",
-            "2026-08-13",
-            "0000000 000000/0000",
-            "1261",
-            "SEE",
-            "SECRETARIA DE ESTADO DE EDUCACAO",
-            "CE.DO BAIRRO DR. JOSE GUIMARAES",
-            "26.113.233/0001-94",
-            "43",
-            "SUBVENCOES SOCIAIS",
-            "1",
-            "SUBVENCOES SOCIAIS",
-            "10",
-            "RECURSOS ORDINARIOS - RECURSOS NAO VINCULADOS DE IMPOSTOS",
-            "50000,0",
-            "50000,0",
-            "",
-            "50000,0",
-            "",
-            ""
-          ],
-          "rowNumber": 1003,
-          "rowPosition": 1004,
-          "code": "type-error",
-          "name": "Type Error",
-          "tags": [
-            "#table",
-            "#row",
-            "#cell"
-          ],
-          "note": "type is \"geopoint/default\"",
-          "message": "Type error in the cell \"50000,0\" in row \"1004\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
-          "description": "The value does not match the schema type and format for this field."
-        },
-        {
-          "cell": "50000,0",
-          "fieldName": "valor_pago_financeiro",
-          "fieldNumber": 19,
-          "fieldPosition": 19,
-          "cells": [
-            "751743",
-            "3611",
-            "2026-08-13",
-            "0000000 000000/0000",
-            "1261",
-            "SEE",
-            "SECRETARIA DE ESTADO DE EDUCACAO",
-            "CX. ESC VIGARIO JOSE ALEXANDRE",
-            "19.899.574/0001-71",
-            "43",
-            "SUBVENCOES SOCIAIS",
-            "1",
-            "SUBVENCOES SOCIAIS",
-            "10",
-            "RECURSOS ORDINARIOS - RECURSOS NAO VINCULADOS DE IMPOSTOS",
-            "50000,0",
-            "50000,0",
-            "",
-            "50000,0",
-            "",
-            ""
-          ],
-          "rowNumber": 1004,
-          "rowPosition": 1005,
-          "code": "type-error",
-          "name": "Type Error",
-          "tags": [
-            "#table",
-            "#row",
-            "#cell"
-          ],
-          "note": "type is \"geopoint/default\"",
-          "message": "Type error in the cell \"50000,0\" in row \"1005\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
           "description": "The value does not match the schema type and format for this field."
         }
       ],
