@@ -358,6 +358,22 @@
         .tabela-empenhos .col-rp { border-left: 2px solid #e2c3c5; }
         .tabela-empenhos .col-total { border-left: 2px solid #c9d6e3; background: #f3f7fb; }
         .tabela-empenhos th.col-total { background: #dbe6f1; }
+        .exec-intro { display:flex; gap:10px; background:#fff; border:1px solid #e5e9ef; border-left:4px solid var(--accent-red); border-radius:8px; padding:12px 16px; font-size:12.5px; color:#334155; line-height:1.55; margin-bottom:16px; }
+        .exec-intro i { color: var(--accent-red); font-size:18px !important; }
+        .exec-resumo-titulo { font-size:12px; font-weight:700; text-transform:uppercase; color:var(--primary-dark); display:flex; align-items:center; gap:6px; margin:0 0 8px; letter-spacing:.4px; }
+        .exec-resumo-titulo i { color: var(--accent-red); font-size:16px !important; }
+        .exec-resumo { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:10px; margin-bottom:20px; }
+        .exec-ano { background:#fff; border:1px solid #e5e9ef; border-radius:8px; padding:10px 12px; cursor:pointer; transition:box-shadow .2s, border-color .2s; font-size:12px; color:#334155; }
+        .exec-ano:hover { border-color:#1a3a5c; box-shadow:0 4px 12px rgba(26,58,92,.12); }
+        .exec-ano.ativo { border-color:var(--accent-red); box-shadow:0 0 0 2px rgba(185,60,66,.18); }
+        .exec-ano .ano { font-size:15px; font-weight:700; color:var(--primary-dark); margin-bottom:4px; }
+        .exec-ano .linha { display:flex; justify-content:space-between; gap:8px; }
+        .exec-ano .linha span:last-child { font-weight:600; font-variant-numeric: tabular-nums; }
+        .exec-ano.vazio { background:#fbf7f0; border-style:dashed; cursor:default; }
+        .exec-ano.vazio .msg { color:#7a5a1e; font-size:11.5px; line-height:1.45; }
+        .exec-ano.pendente { background:#f8fafc; border-style:dashed; cursor:default; color:#64748b; }
+        .aviso-sem-execucao { background:#fff8e6; border:1px solid #f1dca7; color:#6b4f12; border-radius:8px; padding:14px 16px; font-size:13px; text-align:center; }
+        .link-emenda { color:#0d6efd; font-weight:600; text-decoration:underline; text-decoration-style:dotted; cursor:pointer; }
         .legenda-rp { margin-top: 10px; font-size: 11.5px; color: #495057; line-height: 1.55; display: grid; gap: 3px; }
         .legenda-rp strong { color: var(--primary-dark); }
 
@@ -574,6 +590,11 @@
                 <li class="nav-item">
                     <button class="nav-link" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tab3">
                         <i class="material-icons">assignment</i>Consulta por Emendas
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="tab6-tab" data-bs-toggle="tab" data-bs-target="#tab6">
+                        <i class="material-icons">receipt_long</i>Execução por Empenho
                     </button>
                 </li>
                 <li class="nav-item">
@@ -804,6 +825,7 @@
                 <div class="toolbar">
                     <div class="toolbar-left">
                         <button class="btn-export" id="exportCSVVI"><i class="material-icons">description</i>CSV</button>
+                        <button class="btn-export" id="exportCSVVIEmp" title="Uma linha por empenho de cada emenda filtrada, com credor, CNPJ/CPF, objeto, descrição da despesa, nº do empenho e valores empenhados, liquidados e pagos (inclusive restos a pagar)"><i class="material-icons">table_view</i>CSV completo (com empenhos)</button>
                         <button class="btn-export" id="printVI"><i class="material-icons">print</i>PDF</button>
                         <div class="share-dropdown">
                             <button class="btn-export" onclick="toggleShare(3)"><i class="material-icons">share</i>Compartilhar</button>
@@ -879,6 +901,113 @@
                 </div>
             </div>
 
+            <!-- ===== TAB 6: EXECUÇÃO POR EMPENHO ===== -->
+            <div class="tab-pane fade" id="tab6" role="tabpanel">
+
+                 <div class="filter-container">
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <label class="filter-label">Exercício da Execução</label>
+                            <select class="form-select" id="exercicioEX"><option value="">Todos</option></select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Ano da Emenda</label>
+                            <select class="form-select" id="anoEmendaEX"><option value="">Todos</option></select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Número da Emenda</label>
+                            <input type="text" class="form-control" id="numEmendaEX" placeholder="Ex: 12345">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Autoria</label>
+                            <input type="text" class="form-control" id="autoriaEX" placeholder="Nome do autor da emenda...">
+                        </div>
+                    </div>
+                    <div class="filters-row" style="margin-top:12px;">
+                        <div class="filter-group">
+                            <label class="filter-label">Nº do Empenho</label>
+                            <input type="text" class="form-control" id="empenhoEX" placeholder="Ex: 1031">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Credor (beneficiário do pagamento)</label>
+                            <input type="text" class="form-control" id="credorEX" placeholder="Nome do credor...">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">CNPJ/CPF do Credor</label>
+                            <input type="text" class="form-control" id="cnpjEX" placeholder="Só números ou formatado">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Código SIAFI</label>
+                            <input type="text" class="form-control" id="siafiEX" placeholder="Ex: 9461574">
+                        </div>
+                    </div>
+                    <div class="filters-row" style="margin-top:12px;">
+                        <div class="filter-group">
+                            <label class="filter-label">Órgão</label>
+                            <input type="text" class="form-control" id="orgaoEX" placeholder="Sigla ou nome...">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Município Beneficiado</label>
+                            <input type="text" class="form-control" id="municipioEX" placeholder="Nome do município...">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Objeto / Descrição da Despesa</label>
+                            <input type="text" class="form-control" id="objetoEX" placeholder="Palavras-chave...">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Pagamento</label>
+                            <select class="form-select" id="pagamentoEX">
+                                <option value="">Todos</option>
+                                <option value="pago">Com pagamento</option>
+                                <option value="rp">Com pagamento em restos a pagar</option>
+                                <option value="semPagamento">Sem pagamento</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="botoes-abaixo">
+                        <button class="btn-pesquisa" id="aplicarFiltrosEX"><i class="material-icons me-2">search</i>Pesquisar</button>
+                        <button class="btn-secondary-custom" id="limparFiltrosEX"><i class="material-icons me-2">clear</i>Limpar Filtros</button>
+                    </div>
+                </div>
+
+                <div class="row mb-4" id="summaryCardsEX"></div>
+
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <button class="btn-export" id="exportCSVEX" title="Exporta todas as linhas filtradas, com todas as colunas"><i class="material-icons">description</i>CSV</button>
+                        <button class="btn-export" id="exportXLSEX" title="Exporta todas as linhas filtradas, com todas as colunas, em formato Excel"><i class="material-icons">grid_on</i>Excel</button>
+                    </div>
+                    <div class="toolbar-right">
+                        <span class="table-badge" id="countEX">0 registros</span>
+                        <div class="table-search-container">
+                            <i class="material-icons" style="font-size:16px;color:#94a3b8;">search</i>
+                            <input type="text" id="searchEX" class="table-search-input" placeholder="Buscar nos resultados...">
+                        </div>
+                        <select id="itemsPerPageEX" class="items-per-page">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50" selected>50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-fixed-header-container">
+                        <table class="table" id="tabelaEX">
+                            <thead><tr id="tabelaEXHead"></tr></thead>
+                            <tbody id="tabelaEXBody">
+                                <tr><td colspan="20" class="text-center text-muted">Carregando dados...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container" id="paginacaoEX"></div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+                    <div class="btn-topo" onclick="voltarAoTopo()"><i class="material-icons">arrow_upward</i>Voltar ao topo</div>
+                </div>
+            </div>
+
             <!-- ===== TAB 5: DICIONÁRIO DE DADOS ===== -->
             <div class="tab-pane fade" id="tab5" role="tabpanel">
                 <div class="mt-2">
@@ -920,7 +1049,13 @@
                                 <tr><td>Execução Financeira</td><td>valor_pago_rpp</td><td>Valor pago em Restos a Pagar Processados: despesa já liquidada no ano do empenho (bem entregue / serviço prestado), cujo pagamento ficou para ano seguinte (exibido no modal como "Pago RPP").</td></tr>
                                 <tr><td>Execução Financeira</td><td>Total pago (campo calculado)</td><td>Pago no ano do empenho + Pago RPNP + Pago RPP — tudo o que já saiu para o credor, em qualquer exercício.</td></tr>
                                 <tr><td>Execução Financeira</td><td>Exercício (ano do arquivo)</td><td>Ano do arquivo execucaoAAAA.csv de onde veio o registro. Um mesmo empenho pode aparecer em mais de um exercício: no ano em que foi feito e, depois, nos anos em que foi liquidado/pago como restos a pagar.</td></tr>
-                                <tr><td>Execução Financeira</td><td>razao_social_credor / cnpj_cpf_credor_formatado</td><td>Credor e CNPJ/CPF do empenho (carregados, mas não exibidos na tabela do modal).</td></tr>
+                                <tr><td>Execução Financeira</td><td>razao_social_credor / cnpj_cpf_credor_formatado</td><td>Credor (beneficiário dos pagamentos) e CNPJ/CPF do empenho — exibidos na aba "Execução por Empenho", na tabela de empenhos do modal e nas exportações.</td></tr>
+                                <tr><td>Execução Financeira</td><td>elemento_despesa_descricao / item_despesa_descricao</td><td>Elemento e item da despesa do empenho — exibidos como "Descrição da Despesa (elemento / item)" na aba "Execução por Empenho" e no modal.</td></tr>
+                                <tr><td>Execução Financeira</td><td>unidade_orcamentaria_sigla / unidade_orcamentaria_nome</td><td>Órgão (unidade orçamentária) que emitiu o empenho.</td></tr>
+                                <tr class="dicionario-secao"><td colspan="3">ABA "EXECUÇÃO POR EMPENHO" (critério 17.3 — execução orçamentária e financeira das emendas)</td></tr>
+                                <tr><td>Execução por Empenho</td><td>Linha</td><td>Uma linha por empenho e por exercício (o mesmo empenho aparece no ano em que foi feito e nos anos em que foi liquidado/pago como restos a pagar), ligada à(s) emenda(s) pelo Código SIAFI, considerando só emendas com ano de exercício menor ou igual ao ano do empenho.</td></tr>
+                                <tr><td>Execução por Empenho</td><td>Liquidado total / Pago total</td><td>Liquidado total = Liquidado no ano + Liquidado em RP. Pago total = Pago no ano + Pago RPNP + Pago RPP.</td></tr>
+                                <tr><td>Execução por Empenho</td><td>Exercício sem execução</td><td>Quando o arquivo do exercício foi publicado mas não há empenho ligado a emendas, o painel informa explicitamente que não houve execução orçamentária e financeira de emendas parlamentares naquele exercício.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -1025,11 +1160,22 @@ const PREFIXO_INDICACOES = 'VW_SG_V2_EP_INDIC_RECURSOS';
 // URL de fallback (arquivo conhecido no momento em que este dashboard foi construído), usada
 // somente se a descoberta dinâmica via API do GitHub E via jsDelivr falharem. Pode ficar
 // desatualizada com o tempo (o nome do arquivo muda a cada publicação), por isso é o último recurso.
-const FALLBACK_URL_INDICACOES = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_PATH}/VW_SG_V2_EP_INDIC_RECURSOS_TW_202608041638.csv`;
+const FALLBACK_URL_INDICACOES = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_PATH}/VW_SG_V2_EP_INDIC_RECURSOS_TW.csv`;
 
 // Anos disponíveis do arquivo de execução financeira (execucaoAAAA.csv). Adicione um ano aqui
 // assim que o arquivo correspondente for publicado no repositório.
-const ANOS_EXECUCAO_FINANCEIRA = [2021, 2022, 2023, 2024, 2025, 2026];
+// Vai de ANO_INICIAL_EXECUCAO até o ano corrente, automaticamente: quando o arquivo do ano novo
+// (ex.: execucao2027.csv) for publicado, ele já é lido, sem precisar mudar o código.
+const ANO_INICIAL_EXECUCAO = 2021;
+const ANOS_EXECUCAO_FINANCEIRA = (() => {
+    const anos = [];
+    for (let a = ANO_INICIAL_EXECUCAO; a <= new Date().getFullYear(); a++) anos.push(a);
+    return anos;
+})();
+// Situação da carga de cada ano: true = arquivo publicado e lido; false = arquivo não encontrado.
+// Distingue "não houve execução no exercício" (arquivo lido, sem empenhos de emendas) de
+// "dados do exercício ainda não publicados" (arquivo inexistente).
+let execucaoArquivoCarregado = {};
 function urlExecucaoFinanceira(ano) {
     return `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_PATH}/execucao${ano}.csv`;
 }
@@ -1079,6 +1225,8 @@ let indicacaoPorNumero = {};
 // Execução financeira (empenhos), vinda dos arquivos execucaoAAAA.csv, um por ano.
 // Mapa auxiliar numero_siafi → lista de empenhos (uma emenda pode ter vários empenhos).
 let empenhosPorSiafi = {};
+// Aba "Execução por Empenho": uma linha por empenho (por exercício) ligado a emenda(s).
+let dadosExecucao = [], filteredEX = [];
 
 // ============================================================
 // LINKS DE PDF (PLANO DE TRABALHO E TERMO) — a partir do nº do convênio (no_convenio)
@@ -1106,9 +1254,9 @@ function getLinkPdfTermo(noConvenio) {
     return `https://www.convenios.mg.gov.br/sigconv2/ws/rest/mobile/instrumentos/${p.ultimos4Digitos}/${p.numeroConvenio}/termo/pdf`;
 }
 
-let currentPage  = { dg:1, vi:1 };
-let itemsPerPage = { dg:50, vi:50 };
-let currentSearch = { dg:'', vi:'' };
+let currentPage  = { dg:1, vi:1, ex:1 };
+let itemsPerPage = { dg:50, vi:50, ex:50 };
+let currentSearch = { dg:'', vi:'', ex:'' };
 let sortConfig = {
     dg:   { column:0, direction:'asc' },  // Ano
     vi:   { column:1, direction:'asc' }   // Número da Emenda — crescente
@@ -1280,7 +1428,7 @@ function urlJsDelivrEquivalente(url) {
     return `https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}/${caminho}`;
 }
 
-async function carregarCSV(url) {
+async function carregarCSV(url, info) {
     // Busca o arquivo via fetch e faz o parse do texto completo de uma só vez.
     // (O modo download/streaming do PapaParse podia processar o conteúdo em
     // partes e gerar linhas duplicadas em alguns navegadores, dobrando os totais.)
@@ -1302,6 +1450,7 @@ async function carregarCSV(url) {
             return [];
         }
     }
+    if (info) info.ok = true;
     try {
         const r = Papa.parse(texto, {
             header: true,
@@ -1562,9 +1711,12 @@ function mapEmpenho(row, anoArquivo) {
 // Carrega os arquivos execucaoAAAA.csv de todos os anos configurados (ANOS_EXECUCAO_FINANCEIRA)
 // e monta o mapa numero_siafi → lista de empenhos, usado no modal de detalhes da emenda.
 async function carregarExecucaoFinanceira() {
+    const infos = ANOS_EXECUCAO_FINANCEIRA.map(() => ({ ok: false }));
     const listasPorAno = await Promise.all(
-        ANOS_EXECUCAO_FINANCEIRA.map(ano => carregarCSV(urlExecucaoFinanceira(ano)))
+        ANOS_EXECUCAO_FINANCEIRA.map((ano, i) => carregarCSV(urlExecucaoFinanceira(ano), infos[i]))
     );
+    execucaoArquivoCarregado = {};
+    ANOS_EXECUCAO_FINANCEIRA.forEach((ano, i) => { execucaoArquivoCarregado[ano] = infos[i].ok; });
     const mapa = {};
     listasPorAno.forEach((linhas, idx) => {
         const ano = ANOS_EXECUCAO_FINANCEIRA[idx];
@@ -1618,6 +1770,7 @@ async function carregarTodosDados() {
     indicacoes.forEach(d => { if (d.numero_indicacao) indicacaoPorNumero[d.numero_indicacao] = d; });
 
     dadosIndicacoesUnificados = indicacoes;
+    dadosExecucao = montarLinhasExecucao(indicacoes);
 
     // Visão Geral: agregado por Responsável + Ano + Tipo de Emenda, a partir da base de indicações
     // (VW_SG_V2_EP_INDIC_RECURSOS_TW) — valores empenhado/liquidado/pago no ano de exercício.
@@ -1645,6 +1798,7 @@ async function carregarTodosDados() {
     filteredVI   = [...dadosIndicacoesUnificados];
 
     populaFiltros();
+    inicializarAbaExecucao();
     inicializarColManagers();
     ordenarDados('dg');
     ordenarDados('vi');
@@ -2142,6 +2296,8 @@ window.mostrarDetalhesUnificado = function(numeroIndicacao, ano) {
                 <td>${ex.exercicio || '-'}</td>
                 <td>${ex.numero_empenho || '-'}</td>
                 <td>${fmtData(ex.data_empenho)}</td>
+                <td>${esc(ex.credor) || '-'}<div style="color:#64748b;font-size:11px;">${esc(ex.cnpj_credor) || ''}</div></td>
+                <td>${esc(descricaoDespesaEmpenho(ex)) || '-'}</td>
                 <td class="valor-monetario">${fmt(ex.valor_empenhado)}</td>
                 <td class="valor-monetario">${fmt(ex.valor_liquidado)}</td>
                 <td class="valor-monetario">${fmt(ex.valor_pago)}</td>
@@ -2158,7 +2314,7 @@ window.mostrarDetalhesUnificado = function(numeroIndicacao, ano) {
         }, { emp:0, liq:0, pago:0, liqRp:0, rpnp:0, rpp:0, total:0 });
         const linhaTotal = empItems.length > 1 ? `
             <tr style="font-weight:700;background:#f0f4f8;">
-                <td colspan="3">TOTAL</td>
+                <td colspan="5">TOTAL</td>
                 <td class="valor-monetario">${fmt(totais.emp)}</td>
                 <td class="valor-monetario">${fmt(totais.liq)}</td>
                 <td class="valor-monetario">${fmt(totais.pago)}</td>
@@ -2175,6 +2331,7 @@ window.mostrarDetalhesUnificado = function(numeroIndicacao, ano) {
                     <thead>
                         <tr>
                             <th rowspan="2">Exercício</th><th rowspan="2">Nº do Empenho</th><th rowspan="2">Data do Empenho</th>
+                            <th rowspan="2">Credor / CNPJ-CPF</th><th rowspan="2">Descrição da Despesa (elemento / item)</th>
                             <th colspan="3" class="grupo-ano">No ano do empenho</th>
                             <th colspan="3" class="grupo-rp col-rp">Restos a pagar (anos seguintes)</th>
                             <th rowspan="2" class="col-total">Total Pago</th>
@@ -2262,6 +2419,11 @@ function renderPaginacao(containerId, dash, total, pg, perPage) {
 }
 
 window.mudarPagina = function(dash, pg) {
+    if (dash === 'ex') {
+        const maxEx = Math.ceil(filteredEX.length / itemsPerPage.ex);
+        if (pg < 1 || pg > maxEx) return;
+        currentPage.ex = pg; renderTabelaEX(); iframeUpdateHeight(); return;
+    }
     const data = dash==='dg' ? filteredDG : filteredVI;
     const max = Math.ceil(data.length / itemsPerPage[dash]);
     if (pg < 1 || pg > max) return;
@@ -2273,9 +2435,362 @@ window.mudarPagina = function(dash, pg) {
 window.alterarItensPorPagina = function(dash, v) {
     itemsPerPage[dash] = parseInt(v);
     currentPage[dash] = 1;
+    if (dash === 'ex') { renderTabelaEX(); iframeUpdateHeight(); return; }
     renderTabela(dash);
     iframeUpdateHeight();
 };
+
+
+// ============================================================
+// ABA "EXECUÇÃO POR EMPENHO" (critério 17.3 — execução orçamentária e financeira das emendas)
+// ============================================================
+function esc(v) {
+    return (v === null || v === undefined ? '' : String(v))
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// Descrição da despesa do empenho: elemento / item (o que de fato foi empenhado)
+function descricaoDespesaEmpenho(e) {
+    const el = (e.elemento_despesa_descricao || '').toString().trim();
+    const it = (e.item_despesa_descricao || '').toString().trim();
+    if (el && it && el.toUpperCase() !== it.toUpperCase()) return `${el} / ${it}`;
+    return el || it || '';
+}
+
+function unicos(lista) {
+    return [...new Set(lista.map(v => (v === null || v === undefined ? '' : String(v).trim())).filter(Boolean))];
+}
+
+// Uma linha por empenho (por exercício), ligada às emendas do mesmo Código SIAFI cujo ano de
+// exercício é menor ou igual ao ano do empenho. Quando um SIAFI atende a mais de uma emenda, a
+// linha lista todas elas — assim os valores do empenho não são contados duas vezes.
+function montarLinhasExecucao(indicacoes) {
+    const porSiafi = {};
+    indicacoes.forEach(d => {
+        if (!d.numero_siafi) return;
+        if (!porSiafi[d.numero_siafi]) porSiafi[d.numero_siafi] = [];
+        porSiafi[d.numero_siafi].push(d);
+    });
+    const linhas = [];
+    Object.keys(empenhosPorSiafi).forEach(siafi => {
+        const inds = porSiafi[siafi];
+        if (!inds) return;
+        empenhosPorSiafi[siafi].forEach(e => {
+            const emendas = inds.filter(d => !d._ano || !e.ano_empenho || e.ano_empenho >= d._ano);
+            if (!emendas.length) return;
+            const liqTotal = (e.valor_liquidado || 0) + (e.valor_liquidado_rp || 0);
+            const pagoRp = (e.valor_pago_rpnp || 0) + (e.valor_pago_rpp || 0);
+            linhas.push({
+                exercicio: e.exercicio,
+                emendas: emendas.map(d => ({ numero: d.numero_indicacao, ano: d._ano })),
+                numeros_emenda: unicos(emendas.map(d => d.numero_indicacao)).join(', '),
+                anos_emenda: unicos(emendas.map(d => d._ano)).join(', '),
+                _anosEmenda: unicos(emendas.map(d => d._ano)).map(Number),
+                autoria: unicos(emendas.map(d => d.responsavel)).join('; '),
+                tipo_emenda: unicos(emendas.map(d => d.tipo_emenda)).join(', '),
+                forma_repasse: unicos(emendas.map(d => d.tipo_de_indicacao)).join(', '),
+                objeto: unicos(emendas.map(d => d.objeto).filter(o => o && o !== '—')).join(' | '),
+                municipio: unicos(emendas.map(d => d.municipio)).join(', '),
+                numero_siafi: siafi,
+                numero_empenho: e.numero_empenho || '',
+                data_empenho: e.data_empenho || '',
+                orgao: [e.uo_sigla, e.uo_nome].filter(Boolean).join(' - ') || unicos(emendas.map(d => d.uo_descricao)).join(', '),
+                credor: e.credor || unicos(emendas.map(d => d.convenente)).join('; '),
+                cnpj_credor: e.cnpj_credor || unicos(emendas.map(d => d.cnpj_convenente)).join('; '),
+                descricao_despesa: descricaoDespesaEmpenho(e),
+                fonte_recurso: [e.fonte_recurso_codigo, e.fonte_recurso_descricao].filter(Boolean).join(' - '),
+                valor_empenhado: e.valor_empenhado || 0,
+                valor_liquidado: e.valor_liquidado || 0,
+                valor_liquidado_rp: e.valor_liquidado_rp || 0,
+                valor_liquidado_total: liqTotal,
+                valor_pago: e.valor_pago || 0,
+                valor_pago_rpnp: e.valor_pago_rpnp || 0,
+                valor_pago_rpp: e.valor_pago_rpp || 0,
+                valor_pago_total: (e.valor_pago || 0) + pagoRp,
+                _pagoRp: pagoRp
+            });
+        });
+    });
+    return linhas;
+}
+
+// Colunas da aba (tela e exportação usam a mesma lista — a exportação leva TODAS as colunas)
+const COLS_EX = [
+    { k:'exercicio',            l:'Exercício' },
+    { k:'numeros_emenda',       l:'Nº Emenda' },
+    { k:'anos_emenda',          l:'Ano da Emenda' },
+    { k:'autoria',              l:'Autoria' },
+    { k:'tipo_emenda',          l:'Tipo de Emenda' },
+    { k:'numero_siafi',         l:'Código SIAFI' },
+    { k:'numero_empenho',       l:'Nº do Empenho' },
+    { k:'data_empenho',         l:'Data do Empenho', data:true },
+    { k:'orgao',                l:'Órgão' },
+    { k:'credor',               l:'Credor (beneficiário)' },
+    { k:'cnpj_credor',          l:'CNPJ/CPF do Credor' },
+    { k:'objeto',               l:'Objeto' },
+    { k:'descricao_despesa',    l:'Descrição da Despesa (elemento / item)' },
+    { k:'municipio',            l:'Município Beneficiado' },
+    { k:'valor_empenhado',      l:'Valor Empenhado', v:true },
+    { k:'valor_liquidado',      l:'Liquidado no Ano', v:true },
+    { k:'valor_liquidado_rp',   l:'Liquidado em RP', v:true },
+    { k:'valor_liquidado_total',l:'Liquidado Total', v:true },
+    { k:'valor_pago',           l:'Pago no Ano', v:true },
+    { k:'valor_pago_rpnp',      l:'Pago RPNP', v:true },
+    { k:'valor_pago_rpp',       l:'Pago RPP', v:true },
+    { k:'valor_pago_total',     l:'Pago Total', v:true }
+];
+const COLS_EX_EXPORT_EXTRA = [ { k:'forma_repasse', l:'Forma de Repasse' }, { k:'fonte_recurso', l:'Fonte de Recurso' } ];
+let sortEX = { k:'data_empenho', dir:'desc' };
+
+function anosComExecucao() {
+    return unicos(dadosExecucao.map(d => d.exercicio)).map(Number).sort((a, b) => b - a);
+}
+
+function inicializarAbaExecucao() {
+    const selEx = document.getElementById('exercicioEX');
+    if (selEx) selEx.innerHTML = '<option value="">Todos</option>' +
+        [...ANOS_EXECUCAO_FINANCEIRA].sort((a, b) => b - a).map(a => `<option value="${a}">${a}</option>`).join('');
+    const selAno = document.getElementById('anoEmendaEX');
+    if (selAno) selAno.innerHTML = '<option value="">Todos</option>' +
+        unicos(dadosIndicacoesUnificados.map(d => d._ano)).map(Number).sort((a, b) => b - a).map(a => `<option value="${a}">${a}</option>`).join('');
+
+    const head = document.getElementById('tabelaEXHead');
+    if (head) head.innerHTML = COLS_EX.map(c =>
+        `<th class="sortable-header" onclick="ordenarEX('${c.k}')">${c.l} <i class="material-icons">unfold_more</i></th>`).join('');
+
+    // Abre no exercício mais recente com execução (atualidade); "Todos" mostra a série histórica
+    const recente = anosComExecucao()[0];
+    if (selEx && recente) selEx.value = recente;
+    aplicarFiltrosEX();
+}
+
+function filtrosEX() {
+    const g = id => (document.getElementById(id)?.value || '').trim().toLowerCase();
+    return {
+        exercicio: g('exercicioEX'), anoEmenda: g('anoEmendaEX'), num: g('numEmendaEX'), autoria: g('autoriaEX'),
+        empenho: g('empenhoEX'), credor: g('credorEX'), cnpj: g('cnpjEX').replace(/\D/g, ''), siafi: g('siafiEX'),
+        orgao: g('orgaoEX'), municipio: g('municipioEX'), objeto: g('objetoEX'), pagamento: document.getElementById('pagamentoEX')?.value || ''
+    };
+}
+
+function aplicarFiltrosEX() {
+    const f = filtrosEX();
+    const termo = currentSearch.ex;
+    const inc = (v, t) => (v || '').toString().toLowerCase().includes(t);
+    filteredEX = dadosExecucao.filter(d => {
+        if (f.exercicio && String(d.exercicio) !== f.exercicio) return false;
+        if (f.anoEmenda && !d._anosEmenda.includes(Number(f.anoEmenda))) return false;
+        if (f.num && !inc(d.numeros_emenda, f.num)) return false;
+        if (f.autoria && !inc(d.autoria, f.autoria)) return false;
+        if (f.empenho && !inc(d.numero_empenho, f.empenho)) return false;
+        if (f.credor && !inc(d.credor, f.credor)) return false;
+        if (f.cnpj && !(d.cnpj_credor || '').replace(/\D/g, '').includes(f.cnpj)) return false;
+        if (f.siafi && !inc(d.numero_siafi, f.siafi)) return false;
+        if (f.orgao && !inc(d.orgao, f.orgao)) return false;
+        if (f.municipio && !inc(d.municipio, f.municipio)) return false;
+        if (f.objeto && !(inc(d.objeto, f.objeto) || inc(d.descricao_despesa, f.objeto))) return false;
+        if (f.pagamento === 'pago' && !(d.valor_pago_total > 0)) return false;
+        if (f.pagamento === 'rp' && !(d._pagoRp > 0)) return false;
+        if (f.pagamento === 'semPagamento' && d.valor_pago_total > 0) return false;
+        if (termo && !COLS_EX.concat(COLS_EX_EXPORT_EXTRA).some(c => inc(c.data ? fmtData(d[c.k]) : d[c.k], termo))) return false;
+        return true;
+    });
+    currentPage.ex = 1;
+    ordenarDadosEX();
+    renderResumoExercicios();
+    renderCardsEX();
+    renderTabelaEX();
+    iframeUpdateHeight();
+}
+
+function limparFiltrosEX() {
+    ['exercicioEX','anoEmendaEX','numEmendaEX','autoriaEX','empenhoEX','credorEX','cnpjEX','siafiEX','orgaoEX','municipioEX','objetoEX','pagamentoEX','searchEX']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    currentSearch.ex = '';
+    aplicarFiltrosEX();
+}
+
+window.filtrarExercicioEX = function(ano) {
+    const sel = document.getElementById('exercicioEX');
+    if (!sel) return;
+    sel.value = String(sel.value) === String(ano) ? '' : ano;
+    aplicarFiltrosEX();
+};
+
+window.ordenarEX = function(k) {
+    sortEX = { k, dir: (sortEX.k === k && sortEX.dir === 'asc') ? 'desc' : 'asc' };
+    ordenarDadosEX();
+    renderTabelaEX();
+};
+
+function ordenarDadosEX() {
+    const { k, dir } = sortEX;
+    const m = dir === 'asc' ? 1 : -1;
+    filteredEX.sort((a, b) => {
+        const va = a[k], vb = b[k];
+        if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * m;
+        const na = Number(va), nb = Number(vb);
+        if (va !== '' && vb !== '' && !isNaN(na) && !isNaN(nb)) return (na - nb) * m;
+        return (va || '').toString().localeCompare((vb || '').toString(), 'pt-BR') * m;
+    });
+}
+
+// Valor curto para os cartões (ex.: "R$ 2,19 bi"); o valor exato aparece ao passar o mouse
+function fmtCompacto(v) {
+    const n = Number(v) || 0, a = Math.abs(n);
+    const f = (x, suf) => 'R$ ' + x.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + suf;
+    if (a >= 1e9) return f(n / 1e9, 'bi');
+    if (a >= 1e6) return f(n / 1e6, 'mi');
+    if (a >= 1e3) return f(n / 1e3, 'mil');
+    return fmt(n);
+}
+
+function mensagemExercicioSemExecucao(ano) {
+    if (execucaoArquivoCarregado[ano] === false)
+        return `Os dados de execução do exercício de ${ano} ainda não foram publicados.`;
+    return `Não houve execução orçamentária e financeira de emendas parlamentares no exercício de ${ano}.`;
+}
+
+function renderResumoExercicios() {
+    const el = document.getElementById('resumoExercicios');
+    if (!el) return;
+    const ativo = document.getElementById('exercicioEX')?.value || '';
+    const anos = [...ANOS_EXECUCAO_FINANCEIRA].sort((a, b) => b - a);
+    el.innerHTML = anos.map(ano => {
+        const linhas = dadosExecucao.filter(d => d.exercicio === ano);
+        if (!linhas.length) {
+            const pendente = execucaoArquivoCarregado[ano] === false;
+            return `<div class="exec-ano ${pendente ? 'pendente' : 'vazio'}"><div class="ano">${ano}</div><div class="msg">${mensagemExercicioSemExecucao(ano)}</div></div>`;
+        }
+        const s = k => linhas.reduce((t, d) => t + (d[k] || 0), 0);
+        const v = k => `<span title="${fmt(s(k))}">${fmtCompacto(s(k))}</span>`;
+        return `<div class="exec-ano ${String(ativo) === String(ano) ? 'ativo' : ''}" onclick="filtrarExercicioEX(${ano})" title="Clique para filtrar o exercício de ${ano}">
+            <div class="ano">${ano}</div>
+            <div class="linha"><span>Empenhos</span><span>${linhas.length.toLocaleString('pt-BR')}</span></div>
+            <div class="linha"><span>Empenhado</span>${v('valor_empenhado')}</div>
+            <div class="linha"><span>Liquidado</span>${v('valor_liquidado_total')}</div>
+            <div class="linha"><span>Pago</span>${v('valor_pago_total')}</div>
+        </div>`;
+    }).join('');
+}
+
+function renderCardsEX() {
+    const el = document.getElementById('summaryCardsEX');
+    if (!el) return;
+    if (!filteredEX.length) { el.innerHTML = ''; return; }
+    const s = k => filteredEX.reduce((t, d) => t + (d[k] || 0), 0);
+    const emendas = new Set(); filteredEX.forEach(d => d.emendas.forEach(e => emendas.add(e.numero)));
+    const credores = new Set(filteredEX.map(d => d.cnpj_credor || d.credor));
+    const card = (t, v, sub) => `<div class="col-md-3 col-6 mb-2"><div class="metric-card"><div class="metric-header">${t}</div><div class="metric-body"><div class="metric-value" style="font-size:14px;">${v}</div>${sub ? `<div class="metric-sublabel">${sub}</div>` : ''}</div></div></div>`;
+    el.innerHTML =
+        card('Empenhos', filteredEX.length.toLocaleString('pt-BR'), `${emendas.size.toLocaleString('pt-BR')} emendas · ${credores.size.toLocaleString('pt-BR')} credores`) +
+        card('Valor Empenhado', fmt(s('valor_empenhado'))) +
+        card('Valor Liquidado', fmt(s('valor_liquidado_total')), `no ano ${fmt(s('valor_liquidado'))} · em RP ${fmt(s('valor_liquidado_rp'))}`) +
+        card('Valor Pago', fmt(s('valor_pago_total')), `no ano ${fmt(s('valor_pago'))} · RPNP ${fmt(s('valor_pago_rpnp'))} · RPP ${fmt(s('valor_pago_rpp'))}`);
+}
+
+function renderTabelaEX() {
+    const tbody = document.getElementById('tabelaEXBody');
+    const countEl = document.getElementById('countEX');
+    if (!tbody) return;
+    if (!filteredEX.length) {
+        const ano = document.getElementById('exercicioEX')?.value;
+        const f = filtrosEX();
+        const soAno = ano && !Object.entries(f).some(([k, v]) => k !== 'exercicio' && v) && !currentSearch.ex;
+        const msg = soAno ? mensagemExercicioSemExecucao(Number(ano)) : 'Nenhum empenho encontrado para os filtros informados.';
+        tbody.innerHTML = `<tr><td colspan="${COLS_EX.length}"><div class="aviso-sem-execucao">${msg}</div></td></tr>`;
+        if (countEl) countEl.textContent = '0 registros';
+        renderPaginacao('paginacaoEX', 'ex', 0, 1, itemsPerPage.ex);
+        return;
+    }
+    const ini = (currentPage.ex - 1) * itemsPerPage.ex;
+    const pagina = filteredEX.slice(ini, ini + itemsPerPage.ex);
+    tbody.innerHTML = pagina.map(d => '<tr>' + COLS_EX.map(c => {
+        if (c.k === 'numeros_emenda') {
+            return `<td style="white-space:nowrap;">${d.emendas.map(e =>
+                `<a class="link-emenda" onclick='mostrarDetalhesUnificado(${JSON.stringify(e.numero)},${e.ano || 'null'})' title="Ver a emenda ${esc(e.numero)}">${esc(e.numero)}</a>`).join(', ')}</td>`;
+        }
+        if (c.v) return `<td class="valor-monetario">${fmt(d[c.k])}</td>`;
+        if (c.data) return `<td style="white-space:nowrap;">${fmtData(d[c.k])}</td>`;
+        const val = d[c.k];
+        const longo = ['credor','objeto','descricao_despesa','orgao','autoria'].includes(c.k);
+        return `<td title="${esc(val)}">${esc(longo ? trunc(val, 40) : (val || '-'))}</td>`;
+    }).join('') + '</tr>').join('');
+    if (countEl) countEl.textContent = `${filteredEX.length.toLocaleString('pt-BR')} registros`;
+    renderPaginacao('paginacaoEX', 'ex', filteredEX.length, currentPage.ex, itemsPerPage.ex);
+}
+
+// Número para planilha (editável): sem "R$" e com vírgula decimal, como o Excel em português espera
+function numPlanilha(v) {
+    return (Number(v) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+}
+
+function baixarArquivo(conteudo, nome, tipo) {
+    const blob = new Blob([conteudo], { type: tipo });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function linhasExportacaoEX() {
+    const cols = COLS_EX.concat(COLS_EX_EXPORT_EXTRA);
+    const linhas = filteredEX.map(d => cols.map(c => c.v ? numPlanilha(d[c.k]) : (c.data ? fmtData(d[c.k]) : (d[c.k] ?? ''))));
+    return { cabecalho: cols.map(c => c.l), linhas };
+}
+
+function nomeArquivoEX(ext) {
+    const ano = document.getElementById('exercicioEX')?.value || 'todos';
+    return `emendas_estaduais_execucao_por_empenho_${ano}_${new Date().toISOString().slice(0,10)}.${ext}`;
+}
+
+function paraCSV(cabecalho, linhas) {
+    const cel = c => `"${(c ?? '').toString().replace(/"/g, '""')}"`;
+    return '\uFEFF' + [cabecalho.map(cel).join(';'), ...linhas.map(l => l.map(cel).join(';'))].join('\r\n');
+}
+
+function exportarCSVEX() {
+    const { cabecalho, linhas } = linhasExportacaoEX();
+    baixarArquivo(paraCSV(cabecalho, linhas), nomeArquivoEX('csv'), 'text/csv;charset=utf-8;');
+}
+
+// Excel (.xls em XML/HTML, abre direto no Excel e no LibreOffice, sem biblioteca extra)
+function exportarXLSEX() {
+    const { cabecalho, linhas } = linhasExportacaoEX();
+    const th = cabecalho.map(c => `<th style="background:#20445d;color:#fff;">${esc(c)}</th>`).join('');
+    const nCols = COLS_EX.concat(COLS_EX_EXPORT_EXTRA).map(c => !!c.v);
+    const trs = linhas.map(l => '<tr>' + l.map((c, i) => nCols[i]
+        ? `<td style="mso-number-format:'\\#\\,\\#\\#0\\.00'">${esc(String(c).replace(',', '.'))}</td>`
+        : `<td style="mso-number-format:'\\@'">${esc(c)}</td>`).join('') + '</tr>').join('');
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1"><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table></body></html>`;
+    baixarArquivo('\uFEFF' + html, nomeArquivoEX('xls'), 'application/vnd.ms-excel;charset=utf-8;');
+}
+
+// CSV "completo" da Consulta por Emendas: uma linha por empenho de cada emenda filtrada
+// (emenda sem empenho sai em uma linha, com as colunas de execução vazias), para que a
+// gravação do relatório leve também as informações do detalhamento (modal).
+function exportarCSVConsultaComEmpenhos() {
+    const cab = ['Ano','Nº Emenda','Autoria','Tipo de Emenda','Forma de Repasse','Função de Governo','Órgão','Objeto',
+        'Descrição da Despesa (emenda)','Município Beneficiado','Valor Indicado','Situação (Execução)','Status da Indicação','Código SIAFI',
+        'Exercício da Execução','Nº do Empenho','Data do Empenho','Credor (beneficiário)','CNPJ/CPF do Credor','Descrição da Despesa (elemento / item)',
+        'Valor Empenhado','Liquidado no Ano','Liquidado em RP','Liquidado Total','Pago no Ano','Pago RPNP','Pago RPP','Pago Total'];
+    const linhas = [];
+    filteredVI.forEach(d => {
+        const base = [d._ano, d.numero_indicacao, d.responsavel, d.tipo_emenda, d.tipo_de_indicacao, d.funcao, d.uo_descricao, d.objeto,
+            d.descricao_despesa, d.municipio, numPlanilha(d.valor_indicado), d.situacao, d.numero_indicacao_status, fmtSiafi(d.numero_siafi)];
+        const emps = empenhosDaEmenda(d.numero_siafi, d._ano);
+        if (!emps.length) { linhas.push([...base, '', 'Sem empenho registrado', '', '', '', '', '', '', '', '', '', '', '', '']); return; }
+        emps.forEach(e => {
+            const liqT = (e.valor_liquidado || 0) + (e.valor_liquidado_rp || 0);
+            const pagoT = (e.valor_pago || 0) + (e.valor_pago_rpnp || 0) + (e.valor_pago_rpp || 0);
+            linhas.push([...base, e.exercicio, e.numero_empenho, fmtData(e.data_empenho), e.credor || d.convenente, e.cnpj_credor || d.cnpj_convenente,
+                descricaoDespesaEmpenho(e), numPlanilha(e.valor_empenhado), numPlanilha(e.valor_liquidado), numPlanilha(e.valor_liquidado_rp), numPlanilha(liqT),
+                numPlanilha(e.valor_pago), numPlanilha(e.valor_pago_rpnp), numPlanilha(e.valor_pago_rpp), numPlanilha(pagoT)]);
+        });
+    });
+    baixarArquivo(paraCSV(cab, linhas), `emendas_estaduais_consulta_com_empenhos_${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8;');
+}
 
 // ============================================================
 // EXPORTAR CSV
@@ -2377,6 +2892,21 @@ function setupEventListeners() {
     document.getElementById('searchVI')?.addEventListener('input', e => { currentSearch.vi = e.target.value.toLowerCase(); filtrarTabela('vi'); });
     document.getElementById('itemsPerPageVI')?.addEventListener('change', function() { alterarItensPorPagina('vi', this.value); });
     document.getElementById('exportCSVVI')?.addEventListener('click', () => exportarCSV('vi'));
+    document.getElementById('exportCSVVIEmp')?.addEventListener('click', exportarCSVConsultaComEmpenhos);
+    // EX — Execução por Empenho
+    document.getElementById('aplicarFiltrosEX')?.addEventListener('click', aplicarFiltrosEX);
+    document.getElementById('limparFiltrosEX')?.addEventListener('click', limparFiltrosEX);
+    document.getElementById('exercicioEX')?.addEventListener('change', aplicarFiltrosEX);
+    document.querySelectorAll('#tab6 .filter-container input').forEach(el =>
+        el.addEventListener('keydown', e => { if (e.key === 'Enter') aplicarFiltrosEX(); }));
+    let _tBuscaEX = null;
+    document.getElementById('searchEX')?.addEventListener('input', e => {
+        clearTimeout(_tBuscaEX);
+        _tBuscaEX = setTimeout(() => { currentSearch.ex = e.target.value.trim().toLowerCase(); aplicarFiltrosEX(); }, 250);
+    });
+    document.getElementById('itemsPerPageEX')?.addEventListener('change', function() { alterarItensPorPagina('ex', this.value); });
+    document.getElementById('exportCSVEX')?.addEventListener('click', exportarCSVEX);
+    document.getElementById('exportXLSEX')?.addEventListener('click', exportarXLSEX);
     document.getElementById('printVI')?.addEventListener('click',     () => exportarPDF('vi'));
 
     document.addEventListener('click', e => {
