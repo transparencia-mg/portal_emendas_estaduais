@@ -900,7 +900,7 @@
                                 <tr><td>Indicações</td><td>numero_siafi</td><td>Código SIAFI do instrumento — chave de cruzamento com os arquivos de execução financeira (execucaoAAAA.csv).</td></tr>
                                 <tr><td>Indicações</td><td>data_publicacao / data_validade</td><td>Datas de início e fim de vigência (exibidas como "Data Início"/"Data Fim").</td></tr>
                                 <tr><td>Indicações</td><td>numero_convenio</td><td>Número do convênio, usado para montar os links de PDF do Plano de Trabalho e do Termo ("Inteiro Teor" no modal).</td></tr>
-                                <tr class="dicionario-secao"><td colspan="3">FONTE: execucaoAAAA.csv — 2023, 2024, 2025 e 2026 (execução financeira / empenhos — usada na seção "Execução Financeira — Empenhos" do modal, na coluna Nº/Data do Empenho e na regra de Empenho Anulado da Consulta por Emendas)</td></tr>
+                                <tr class="dicionario-secao"><td colspan="3">FONTE: execucaoAAAA.csv — 2022, 2023, 2024, 2025 e 2026 (execução financeira / empenhos — usada na seção "Execução Financeira — Empenhos" do modal, na coluna Nº/Data do Empenho e na regra de Empenho Anulado da Consulta por Emendas)</td></tr>
                                 <tr><td>Execução Financeira</td><td>numero_siafi</td><td>Código SIAFI do empenho — chave de cruzamento com o campo numero_siafi da base de indicações, restrito a empenhos com ano ≥ ano de exercício da indicação.</td></tr>
                                 <tr><td>Execução Financeira</td><td>numero_empenho</td><td>Número do empenho orçamentário (exibido como "Nº do Empenho").</td></tr>
                                 <tr><td>Execução Financeira</td><td>data_registro_doc_empenho</td><td>Data de registro do documento de empenho (exibida como "Data do Empenho"; também usada para determinar o "Ano do Empenho").</td></tr>
@@ -1017,7 +1017,7 @@ const FALLBACK_URL_INDICACOES = `https://raw.githubusercontent.com/${GH_OWNER}/$
 
 // Anos disponíveis do arquivo de execução financeira (execucaoAAAA.csv). Adicione um ano aqui
 // assim que o arquivo correspondente for publicado no repositório.
-const ANOS_EXECUCAO_FINANCEIRA = [2023, 2024, 2025, 2026];
+const ANOS_EXECUCAO_FINANCEIRA = [2022, 2023, 2024, 2025, 2026];
 function urlExecucaoFinanceira(ano) {
     return `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_PATH}/execucao${ano}.csv`;
 }
