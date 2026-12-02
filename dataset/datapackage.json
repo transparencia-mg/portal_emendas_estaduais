@@ -1037,6 +1037,108 @@
       },
       "scheme": "file",
       "title": "Execução 2026"
+    },
+    {
+      "dialect": {
+        "delimiter": ";"
+      },
+      "encoding": "utf-8-sig",
+      "format": "csv",
+      "hashing": "md5",
+      "name": "execucao2021",
+      "path": "data/execucao2021.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "numero_siafi",
+            "type": "integer"
+          },
+          {
+            "name": "numero_empenho",
+            "type": "integer"
+          },
+          {
+            "name": "data_registro_doc_empenho",
+            "type": "date"
+          },
+          {
+            "name": "numero_processo_compra_siad",
+            "type": "string"
+          },
+          {
+            "name": "unidade_orcamentaria_codigo",
+            "type": "integer"
+          },
+          {
+            "name": "unidade_orcamentaria_sigla",
+            "type": "string"
+          },
+          {
+            "name": "unidade_orcamentaria_nome",
+            "type": "string"
+          },
+          {
+            "name": "razao_social_credor",
+            "type": "string"
+          },
+          {
+            "name": "cnpj_cpf_credor_formatado",
+            "type": "string"
+          },
+          {
+            "name": "elemento_despesa_codigo",
+            "type": "integer"
+          },
+          {
+            "name": "elemento_despesa_descricao",
+            "type": "string"
+          },
+          {
+            "name": "item_despesa_codigo",
+            "type": "integer"
+          },
+          {
+            "name": "item_despesa_descricao",
+            "type": "string"
+          },
+          {
+            "name": "fonte_recurso_codigo",
+            "type": "integer"
+          },
+          {
+            "name": "fonte_recurso_descricao",
+            "type": "string"
+          },
+          {
+            "name": "valor_despesa_empenhada",
+            "type": "string"
+          },
+          {
+            "name": "valor_despesa_liquidada",
+            "type": "string"
+          },
+          {
+            "name": "valor_liquidado_em_rp",
+            "type": "any"
+          },
+          {
+            "name": "valor_pago_financeiro",
+            "type": "geopoint"
+          },
+          {
+            "name": "valor_pago_rpnp",
+            "type": "any"
+          },
+          {
+            "name": "valor_pago_rpp",
+            "type": "any"
+          }
+        ]
+      },
+      "scheme": "file",
+      "title": "Execução 2021",
+      "description": ""
     }
   ],
   "title": "Emendas Parlamentares Estaduais"
