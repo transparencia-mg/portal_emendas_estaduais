@@ -30,7 +30,9 @@ a cópia certa antes de seguir. O git (pull/commit/push) roda no repositório de
 O que o script faz, em ordem:
     1. git pull — sincroniza com o GitHub antes de mexer em qualquer arquivo.
     2. Lê "VW_SG_V2_EP_INDIC_RECURSOS_TW.xlsx" e monta o conjunto de números
-       válidos a partir da coluna NUMERO_SIAFI.
+       válidos a partir da coluna NUMERO_SIAFI. Se houver na pasta a planilha
+       "emendas-impositivas.xlsx" (Portal de Emendas), soma também os números
+       SIAFI dela (coluna "Nº de registro no SIAFI").
     3. Para cada EMENDAS_ESTADUAIS<sufixo>.xlsx da pasta upload:
        a. Remove a primeira linha e a primeira coluna.
        b. Remove linhas e colunas totalmente vazias.
@@ -328,6 +330,26 @@ def carregar_siafi_referencia(pasta):
 
     siafi_validos = {normalizar_siafi(v) for v in df_ref[COLUNA_REFERENCIA]}
     siafi_validos.discard(None)
+
+    # Referência complementar (opcional): planilha "emendas-impositivas" do Portal de Emendas.
+    # Ela traz o Código SIAFI de indicações que vêm sem SIAFI (ou nem vêm) na referência principal;
+    # sem isso, os empenhos dessas emendas seriam descartados aqui.
+    for caminho in sorted(pasta.iterdir()):
+        if not (caminho.is_file() and re.match(r"emendas[-_ ]?impositivas.*\.xlsx$", caminho.name, re.IGNORECASE)):
+            continue
+        try:
+            df_comp = pd.read_excel(caminho, dtype=str)
+            col = next((c for c in df_comp.columns if "SIAFI" in str(c).upper()), None)
+            if col is None:
+                print(f"  AVISO: {caminho.name} não tem coluna com 'SIAFI'; ignorado.")
+                continue
+            extras = {normalizar_siafi(v) for v in df_comp[col]}
+            extras.discard(None)
+            novos = extras - siafi_validos
+            siafi_validos |= extras
+            print(f"  + {len(novos)} números SIAFI a mais vindos de {caminho.name}")
+        except Exception as e:
+            print(f"  AVISO: não consegui ler {caminho.name}: {e}")
     return siafi_validos
 
 
