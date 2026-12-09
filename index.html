@@ -1637,7 +1637,15 @@ async function setupAtualizacao() {
             return;
         }
     } catch(e) {}
-    el.textContent = new Date().toLocaleDateString('pt-BR');
+    // Sem a API do GitHub (limite de acesso), usa a data de publicação do arquivo de indicações no site
+    for (const u of urlsAlternativas(FALLBACK_URL_INDICACOES)) {
+        try {
+            const r = await fetch(u, { method: 'HEAD', cache: 'no-cache' });
+            const lm = r.ok && r.headers.get('last-modified');
+            if (lm) { el.textContent = new Date(lm).toLocaleDateString('pt-BR'); return; }
+        } catch (e) {}
+    }
+    el.textContent = 'não disponível';
 }
 
 // ============================================================
@@ -1665,6 +1673,27 @@ function setLoadingErro(mostrar) {
 // Converte uma URL raw.githubusercontent.com/OWNER/REPO/BRANCH/PATH no equivalente servido pela
 // CDN da jsDelivr (cdn.jsdelivr.net/gh/OWNER/REPO@BRANCH/PATH) — usada como origem alternativa
 // quando o raw.githubusercontent.com falha ou quando a URL de fallback fixa está desatualizada.
+// Endereço do arquivo no próprio site do painel. O GitHub Pages publica o repositório inteiro
+// (inclusive dataset/data), então https://transparencia-mg.github.io/portal_emendas_estaduais/dataset/data/X.csv
+// existe e não tem o limite de acesso do raw.githubusercontent.com — que, desde 2025, bloqueia rápido
+// quem acessa sem login, ainda mais quando muita gente da mesma rede abre o painel.
+function urlMesmoSite(url) {
+    const m = (url || '').match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/[^/]+\/(.+)$/);
+    if (!m || m[2] !== GH_REPO) return null;
+    // O GitHub Pages responde com Access-Control-Allow-Origin: *, então funciona também com o painel
+    // embutido (iframe) ou aberto em outro endereço.
+    return new URL(m[3], new URL('.', BASE_SITE)).href;
+}
+// Pasta do painel no GitHub Pages. Se o painel for aberto dentro de outro site (iframe apontando para o
+// GitHub Pages), location já é o endereço do Pages; se este HTML for copiado para outro servidor,
+// troque aqui para o endereço do Pages.
+const BASE_SITE = /github\.io$/i.test(location.hostname) ? location.href : `https://${GH_OWNER}.github.io/${GH_REPO}/`;
+
+function urlsAlternativas(url) {
+    return [urlMesmoSite(url), url, urlJsDelivrEquivalente(url)].filter(Boolean)
+        .filter((u, i, a) => a.indexOf(u) === i);
+}
+
 function urlJsDelivrEquivalente(url) {
     const m = (url || '').match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
     if (!m) return null;
@@ -1681,19 +1710,13 @@ async function carregarCSV(url, info) {
         if (!resp.ok) throw new Error('fetch falhou: ' + resp.status);
         return await resp.text();
     };
+    // Ordem: 1) cópia publicada junto com o próprio painel no GitHub Pages (mesmo site, sem limite
+    // de acesso); 2) raw.githubusercontent.com; 3) CDN da jsDelivr (só serve arquivos de até 20 MB).
     let texto = null;
-    try {
-        texto = await tentarFetch(url);
-    } catch (e) {
-        // Se a origem raw.githubusercontent.com falhar (ex.: URL de fallback desatualizada, 404,
-        // instabilidade momentânea), tenta o mesmo arquivo pela CDN da jsDelivr antes de desistir.
-        const urlAlternativa = urlJsDelivrEquivalente(url);
-        if (urlAlternativa) {
-            try { texto = await tentarFetch(urlAlternativa); } catch (e2) { return []; }
-        } else {
-            return [];
-        }
+    for (const u of urlsAlternativas(url)) {
+        try { texto = await tentarFetch(u); break; } catch (e) { /* tenta a próxima origem */ }
     }
+    if (texto === null) return [];
     if (info) info.ok = true;
     try {
         const r = Papa.parse(texto, {
@@ -2132,8 +2155,10 @@ async function carregarExecucaoFinanceira() {
 // busca falhar por qualquer motivo, simplesmente retorna lista vazia e a aba mostra um aviso.
 async function carregarControleExecucao() {
     try {
+        const linhas = await carregarCSV(FALLBACK_URL_CE_INDICACAO);
+        if (linhas.length) return linhas;
         const url = await descobrirUrlArquivo(PREFIXO_CE_INDICACAO, FALLBACK_URL_CE_INDICACAO);
-        return await carregarCSV(url);
+        return url === FALLBACK_URL_CE_INDICACAO ? [] : await carregarCSV(url);
     } catch (e) {
         return [];
     }
@@ -2203,7 +2228,7 @@ async function carregarComplementoIndicacoes() {
     for (const nome of ARQUIVOS_COMPLEMENTO) {
         const url = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_PATH}/${nome}`;
         let texto = null;
-        for (const u of [url, urlJsDelivrEquivalente(url)]) {
+        for (const u of urlsAlternativas(url)) {
             if (!u) continue;
             try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) { texto = await r.text(); break; } } catch (e) {}
         }
@@ -2276,11 +2301,17 @@ async function carregarTodosDados() {
     _cargaEmAndamento = true;
     setLoading(true, 'Localizando arquivos mais recentes...');
 
-    const urlIndicacoes = await descobrirUrlArquivo(PREFIXO_INDICACOES, FALLBACK_URL_INDICACOES);
-
     setLoading(true, 'Carregando dados das indicações e da execução financeira...');
+    // O arquivo de indicações agora tem nome fixo (VW_SG_V2_EP_INDIC_RECURSOS_TW.csv): carrega direto e só
+    // consulta a API do GitHub (limite de 60 acessos/hora por rede) se ele não for encontrado.
+    const carregarIndicacoes = async () => {
+        const linhas = await carregarCSV(FALLBACK_URL_INDICACOES);
+        if (linhas.length) return linhas;
+        const url = await descobrirUrlArquivo(PREFIXO_INDICACOES, FALLBACK_URL_INDICACOES);
+        return url === FALLBACK_URL_INDICACOES ? [] : carregarCSV(url);
+    };
     const [linhasIndicacoes, , linhasCE, linhasComplemento] = await Promise.all([
-        carregarCSV(urlIndicacoes),
+        carregarIndicacoes(),
         carregarExecucaoFinanceira(),
         carregarControleExecucao(),
         carregarComplementoIndicacoes()
