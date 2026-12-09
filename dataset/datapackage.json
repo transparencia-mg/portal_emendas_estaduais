@@ -1139,6 +1139,228 @@
       "scheme": "file",
       "title": "Execução 2021",
       "description": ""
+    },
+    {
+      "path": "data/emendas-impositivas.csv",
+      "name": "emendas-impositivas",
+      "profile": "tabular-data-resource",
+      "scheme": "file",
+      "format": "csv",
+      "hashing": "md5",
+      "encoding": "utf-8-sig",
+      "dialect": {
+        "delimiter": ";"
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "no_indicacao",
+            "type": "integer"
+          },
+          {
+            "name": "autor",
+            "type": "string"
+          },
+          {
+            "name": "tipo_de_emenda",
+            "type": "string"
+          },
+          {
+            "name": "orgao",
+            "type": "string"
+          },
+          {
+            "name": "ano",
+            "type": "integer"
+          },
+          {
+            "name": "tipo_de_indicacao",
+            "type": "string"
+          },
+          {
+            "name": "objeto",
+            "type": "string"
+          },
+          {
+            "name": "funcao",
+            "type": "string"
+          },
+          {
+            "name": "municipio",
+            "type": "string"
+          },
+          {
+            "name": "beneficiario",
+            "type": "string"
+          },
+          {
+            "name": "no_instrumento",
+            "type": "string"
+          },
+          {
+            "name": "indicado",
+            "type": "string"
+          },
+          {
+            "name": "empenhado",
+            "type": "string"
+          },
+          {
+            "name": "pago",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "data_da_indicacao",
+            "type": "string"
+          },
+          {
+            "name": "indicador_de_impositividade",
+            "type": "string"
+          },
+          {
+            "name": "status_no_sigcon",
+            "type": "string"
+          },
+          {
+            "name": "classificacao_do_iot",
+            "type": "any"
+          },
+          {
+            "name": "justificativa_de_reprovacao",
+            "type": "any"
+          },
+          {
+            "name": "no_de_registro_no_siafi",
+            "type": "string"
+          },
+          {
+            "name": "descricao_da_indicacao",
+            "type": "string"
+          },
+          {
+            "name": "titulo_do_instrumento",
+            "type": "string"
+          },
+          {
+            "name": "situacao_do_instrumento",
+            "type": "any"
+          },
+          {
+            "name": "status_do_instrumento",
+            "type": "string"
+          },
+          {
+            "name": "data_de_publicacao",
+            "type": "string"
+          },
+          {
+            "name": "data_de_validade",
+            "type": "string"
+          },
+          {
+            "name": "no_da_proposta",
+            "type": "any"
+          },
+          {
+            "name": "no_do_plano_de_trabalho",
+            "type": "any"
+          },
+          {
+            "name": "titulo_da_proposta",
+            "type": "any"
+          },
+          {
+            "name": "titulo_do_plano_de_trabalho",
+            "type": "any"
+          },
+          {
+            "name": "unidade_orcamentaria",
+            "type": "string"
+          },
+          {
+            "name": "funcao_codigo",
+            "type": "integer"
+          },
+          {
+            "name": "no_da_acao",
+            "type": "integer"
+          },
+          {
+            "name": "nome_da_acao",
+            "type": "string"
+          },
+          {
+            "name": "grupo_de_despesa_codigo",
+            "type": "integer"
+          },
+          {
+            "name": "grupo_de_despesa",
+            "type": "string"
+          },
+          {
+            "name": "minimo_saude_ou_educacao",
+            "type": "string"
+          },
+          {
+            "name": "funcional_programatica",
+            "type": "string"
+          },
+          {
+            "name": "tipo_de_beneficiario",
+            "type": "string"
+          },
+          {
+            "name": "cnpj_do_beneficiario",
+            "type": "string"
+          },
+          {
+            "name": "cnes_codigo",
+            "type": "any"
+          },
+          {
+            "name": "beneficiario_final_cnes",
+            "type": "any"
+          },
+          {
+            "name": "codigo_da_escola",
+            "type": "any"
+          },
+          {
+            "name": "agencia_bancaria",
+            "type": "any"
+          },
+          {
+            "name": "conta_bancaria",
+            "type": "any"
+          },
+          {
+            "name": "empenhado_no_ano",
+            "type": "string"
+          },
+          {
+            "name": "liquidado_no_ano",
+            "type": "string"
+          },
+          {
+            "name": "liquidado_atualizado",
+            "type": "string"
+          },
+          {
+            "name": "pago_no_ano",
+            "type": "string"
+          },
+          {
+            "name": "valor_a_pagar",
+            "type": "string"
+          }
+        ]
+      },
+      "title": "Insira um título humanamente legível para este recurso.",
+      "description": "Insira a descrição/explicação detalhada deste recurso."
     }
   ],
   "title": "Emendas Parlamentares Estaduais"
