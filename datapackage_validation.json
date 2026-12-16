@@ -1,6 +1,6 @@
 {
   "version": "4.16.6",
-  "time": 4.252,
+  "time": 3.056,
   "errors": [],
   "tasks": [
     {
@@ -215,7 +215,7 @@
           "rows": 0
         }
       },
-      "time": 0.089,
+      "time": 0.064,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -67576,7 +67576,7 @@
           "rows": 0
         }
       },
-      "time": 0.097,
+      "time": 0.07,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -164707,13 +164707,13 @@
         "scheme": "file",
         "title": "Execução 2022",
         "stats": {
-          "hash": "aecf8b4db109e124401a0ac051126ced",
-          "bytes": 1502260,
+          "hash": "a95084702d3b08fe9f14e082cb0ceb45",
+          "bytes": 1520447,
           "fields": 21,
-          "rows": 6561
+          "rows": 6637
         }
       },
-      "time": 0.182,
+      "time": 0.13,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -164970,13 +164970,13 @@
         "scheme": "file",
         "title": "Execução 2023",
         "stats": {
-          "hash": "cbd62cdbdf57585bb731864d42498022",
-          "bytes": 1665873,
+          "hash": "54256422f9fa492439b5028cf3bddd19",
+          "bytes": 1689153,
           "fields": 21,
-          "rows": 6255
+          "rows": 6343
         }
       },
-      "time": 0.212,
+      "time": 0.156,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -165233,13 +165233,13 @@
         "scheme": "file",
         "title": "Execução 2024",
         "stats": {
-          "hash": "02a23d4f878295abd260d94cc5398155",
-          "bytes": 1960471,
+          "hash": "b50b167c3f7b5e48385c8111aae7a015",
+          "bytes": 1981697,
           "fields": 21,
-          "rows": 7345
+          "rows": 7424
         }
       },
-      "time": 0.245,
+      "time": 0.177,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -165496,13 +165496,13 @@
         "scheme": "file",
         "title": "Execução 2025",
         "stats": {
-          "hash": "59db10dd3e9fd2fae69d7feb43397786",
-          "bytes": 2527542,
+          "hash": "4bdba8a7f56b9d597b6dffc3de8fad14",
+          "bytes": 2549311,
           "fields": 21,
-          "rows": 9418
+          "rows": 9498
         }
       },
-      "time": 0.305,
+      "time": 0.224,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -165765,7 +165765,7 @@
           "rows": 0
         }
       },
-      "time": 0.07,
+      "time": 0.055,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -183132,6 +183132,47 @@
           ],
           "note": "type is \"geopoint/default\"",
           "message": "Type error in the cell \"200000,0\" in row \"421\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
+          "description": "The value does not match the schema type and format for this field."
+        },
+        {
+          "cell": "100000,0",
+          "fieldName": "valor_pago_financeiro",
+          "fieldNumber": 19,
+          "fieldPosition": 19,
+          "cells": [
+            "751160",
+            "1458",
+            "2026-08-13",
+            "0000000 000000/0000",
+            "1261",
+            "SEE",
+            "SECRETARIA DE ESTADO DE EDUCACAO",
+            "CX. ESC CLEMENTE DA ROCHA BANDEIRA",
+            "19.611.581/0001-26",
+            "42",
+            "AUXILIOS",
+            "1",
+            "AUXILIOS",
+            "10",
+            "RECURSOS ORDINARIOS - RECURSOS NAO VINCULADOS DE IMPOSTOS",
+            "100000,0",
+            "100000,0",
+            "",
+            "100000,0",
+            "",
+            ""
+          ],
+          "rowNumber": 421,
+          "rowPosition": 422,
+          "code": "type-error",
+          "name": "Type Error",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "type is \"geopoint/default\"",
+          "message": "Type error in the cell \"100000,0\" in row \"422\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
           "description": "The value does not match the schema type and format for this field."
         },
         {
@@ -206749,47 +206790,6 @@
           "note": "type is \"geopoint/default\"",
           "message": "Type error in the cell \"50000,0\" in row \"998\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
           "description": "The value does not match the schema type and format for this field."
-        },
-        {
-          "cell": "50000,0",
-          "fieldName": "valor_pago_financeiro",
-          "fieldNumber": 19,
-          "fieldPosition": 19,
-          "cells": [
-            "751737",
-            "2116",
-            "2026-08-13",
-            "0000000 000000/0000",
-            "1261",
-            "SEE",
-            "SECRETARIA DE ESTADO DE EDUCACAO",
-            "CE. CARLINDO CAETANO PINTO",
-            "19.893.080/0001-80",
-            "43",
-            "SUBVENCOES SOCIAIS",
-            "1",
-            "SUBVENCOES SOCIAIS",
-            "10",
-            "RECURSOS ORDINARIOS - RECURSOS NAO VINCULADOS DE IMPOSTOS",
-            "50000,0",
-            "50000,0",
-            "",
-            "50000,0",
-            "",
-            ""
-          ],
-          "rowNumber": 998,
-          "rowPosition": 999,
-          "code": "type-error",
-          "name": "Type Error",
-          "tags": [
-            "#table",
-            "#row",
-            "#cell"
-          ],
-          "note": "type is \"geopoint/default\"",
-          "message": "Type error in the cell \"50000,0\" in row \"999\" and field \"valor_pago_financeiro\" at position \"19\": type is \"geopoint/default\"",
-          "description": "The value does not match the schema type and format for this field."
         }
       ],
       "stats": {
@@ -206906,7 +206906,7 @@
           "rows": 0
         }
       },
-      "time": 0.014,
+      "time": 0.011,
       "scope": [
         "hash-count-error",
         "byte-count-error",
@@ -207163,7 +207163,7 @@
           "rows": 54934
         }
       },
-      "time": 2.873,
+      "time": 2.043,
       "scope": [
         "hash-count-error",
         "byte-count-error",
